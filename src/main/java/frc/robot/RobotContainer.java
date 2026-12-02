@@ -12,6 +12,9 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import frc.robot.subsystems.DriveSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.MotorSubsystem;
+import frc.robot.Comands.MotorCommands;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 
 /**
@@ -23,16 +26,21 @@ import edu.wpi.first.wpilibj2.command.Command;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
+private final MotorSubsystem motorSubsystem = new MotorSubsystem();
 
-  private final XboxController driveController = new XboxController(Constants.driverXboxControllerPort);
+CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort);
+
+   CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort);
+
   
-  private final XboxController operatorController = new XboxController(Constants.operatorXboxControllerPort);
-
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
+  /** The container for the robot. Contains subsystems, OI devices, and com CommandXboxController operatorController = new CommandXboxController(Constants.SubsystemConstants.kOperatorControllerPort);
+mands. */
   public RobotContainer() {
+    motorSubsystem.setDefaultCommand(MotorCommands.brake(motorSubsystem));
     // Configure the button bindings
     configureButtonBindings();
     driveSubsystem.setDefaultCommand(
+  
             new RunCommand(
                     () -> {
                       driveSubsystem.drive(Constants.maxMotorOutput*driveController.getLeftY(),
@@ -51,10 +59,7 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
-    JoystickButton aButton = new JoystickButton(operatorController, 1);
-    JoystickButton bButton = new JoystickButton(operatorController, 2);
-    JoystickButton aDriverButton = new JoystickButton(driveController, 1);
-    JoystickButton bDriverButton = new JoystickButton(driveController, 2);
+    operatorController.a().whileTrue(MotorCommands.SpinForward(motorSubsystem));
     
   }
    
