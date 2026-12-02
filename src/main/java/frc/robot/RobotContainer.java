@@ -9,7 +9,9 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import frc.robot.commands.MotorCommands;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.MotorSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -29,7 +31,7 @@ public class RobotContainer {
 
   private final XboxController driveController = new XboxController(Constants.driverXboxControllerPort);
   
-  private final XboxController operatorController = new XboxController(Constants.operatorXboxControllerPort);
+  private final CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -43,7 +45,13 @@ public class RobotContainer {
                     }
             , driveSubsystem)
     );
-  
+    motorSubsystem.setDefaultCommand(
+            new RunCommand(
+                    () -> {
+                      MotorCommands.motorBrake(motorSubsystem);
+                    }
+            , motorSubsystem)
+    );
     
   }
 
@@ -55,6 +63,7 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
     //operatorController.a.whileTrue((motorSubsystem.SpinMotorPercentSpeed(0.5)));
+    operatorController.a(null).whileTrue(MotorCommands.motorSpin(motorSubsystem, Constants.testMotorSpeed));
   }
    
   
