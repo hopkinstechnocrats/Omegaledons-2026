@@ -10,7 +10,9 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.commands.EECommands;
 import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.EESubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 
 
@@ -23,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
+  private final EESubsystem eeSubsystem = new EESubsystem();
 
   CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort);
   
@@ -40,7 +43,13 @@ public class RobotContainer {
                     }
             , driveSubsystem)
     );
-  
+    eeSubsystem.setDefaultCommand(
+            new RunCommand(
+                    () -> {
+                      EECommands.brakeEE(eeSubsystem);
+                    }
+            , eeSubsystem)
+    );
     
   }
 
@@ -52,7 +61,9 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
 
-    operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
+    operatorController.a().whileTrue(EECommands.spinEE(eeSubsystem, Constants.EESpeed));
+    operatorController.x().whileTrue(EECommands.spinEE(eeSubsystem, -Constants.EESpeed));
+    /*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
   }
    
