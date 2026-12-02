@@ -18,6 +18,7 @@ public final class Constants {
     public static final int rightFollowerCANID = 4;
     public static final int leftLeaderCANID = 11;
     public static final int leftFollowerCANID = 5;
+    public static final int armMotorCANID = 3; //TODO set CANIDs
     //The controller ports can be changed in driverstation
     public static final int driverXboxControllerPort = 0;
     public static final int operatorXboxControllerPort = 1;
@@ -27,4 +28,5 @@ public final class Constants {
     The number is negative because xbox controllers are down-right positve
     */
     public static final double maxMotorOutput = 0.7;
+    public static final double armMotorSpeed = 0.5;
 }
