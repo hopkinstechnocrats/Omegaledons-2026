@@ -24,8 +24,8 @@ public final class Constants {
     public static final int EEMotorCANID = 6;
 
     //The speeds for the mechanisms
-    public static final double armMotorSpeed = 0.1;
-    public static final double EEMotorSpeed = 0.1;
+    public static final double armMotorSpeed = 0.5;
+    public static final double EEMotorSpeed = 0.3;
 
     //The controller ports can be changed in driverstation
     public static final int driverXboxControllerPort = 0;
