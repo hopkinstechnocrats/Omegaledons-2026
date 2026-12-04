@@ -14,7 +14,7 @@ public class MotorSubsystem extends SubsystemBase {
 
     public MotorSubsystem() {
         // initializes the motor
-        robotArmJoint = new WPI_TalonSRX(Constants.robotArmJointCANID);
+        robotArmJoint = new WPI_TalonSRX(Constants.armJointCANID);
         robotArmJoint.configFactoryDefault();
         robotArmJoint.setNeutralMode(NeutralMode.Brake);
     }

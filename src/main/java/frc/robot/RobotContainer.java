@@ -50,6 +50,13 @@ public class RobotContainer {
                     }
             , motorSubsystem)
     );
+    handSubsystem.setDefaultCommand(
+            new RunCommand(
+                    () -> {
+                      handSubsystem.effectorOpen();
+                    }
+            , handSubsystem)
+    );
   }
 
   /**
@@ -62,6 +69,7 @@ public class RobotContainer {
 
     operatorController.rightBumper().whileTrue(MotorCommands.spinMotor(motorSubsystem));
     operatorController.leftBumper().whileTrue(MotorCommands.negativeSpinMotor(motorSubsystem));
+    operatorController.y().whileTrue(MotorCommands.effectorClose(handSubsystem));
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
   }
    
