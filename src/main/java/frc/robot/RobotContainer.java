@@ -64,10 +64,10 @@ public class RobotContainer {
 
     operatorController.a().whileTrue(EECommands.spinEE(eeSubsystem, Constants.EESpeed));
     operatorController.x().whileTrue(EECommands.spinEE(eeSubsystem, -Constants.EESpeed));
-    /*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
+    /*.whileTrue(CommandFile.CommandName(SubsystemObject))*/
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
   }
-   
+
   
 
   public DriveSubsystem getDriveSubsystem() {
@@ -83,7 +83,15 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
-      driveSubsystem.driveForward(0.5, 0.5).withTimeout(6)
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(-0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(-0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(-0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(2),
+      driveSubsystem.driveForward(-0.5, 0.5).withTimeout(2)
+      
       //put commands here
     );
   }
