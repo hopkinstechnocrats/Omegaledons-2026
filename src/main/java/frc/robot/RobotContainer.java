@@ -52,7 +52,7 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
 
-    operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
+    driveController.a().whileTrue(DriveSubsystem.turbo)/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
   }
    

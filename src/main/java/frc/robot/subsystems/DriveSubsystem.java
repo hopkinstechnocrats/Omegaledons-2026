@@ -41,6 +41,7 @@ public class DriveSubsystem extends SubsystemBase {
     // Tell motors to brake when not given any other command
     // Tell our drive command what type of drive we want to use and what motors to use
     drive = new DifferentialDrive(leftLeader, rightLeader);
+  
 
     // Tell the follower motors to do what the Lead motors are doing
     leftFollower.follow(leftLeader);
@@ -62,7 +63,14 @@ public class DriveSubsystem extends SubsystemBase {
   }
 
   
+public void turbo(double left, double right) {
+    //Tell our drive command to act as a tank drive. Other valid option is Arcade drive
+    drive.tankDrive(-left*2, right*2);
     
+    //readable log printed to roboRIO log accessable from VScode
+    System.out.println("left: "+ left+ ", right: "+ right);
+    
+  }
   
 
   @Override
