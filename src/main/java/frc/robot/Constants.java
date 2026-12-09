@@ -14,12 +14,12 @@ package frc.robot;
  */
 public final class Constants {
     // The CAN ID is the device ID of each of the motors
-    public static final int rightLeaderCANID = 7;
+    public static final int rightLeaderCANID = 2;
     public static final int rightFollowerCANID = 4;
-    public static final int leftLeaderCANID = 11;
-    public static final int leftFollowerCANID = 5;
+    public static final int leftLeaderCANID = 1;
+    public static final int leftFollowerCANID = 3;
     
-    public static final int armMotorCANID = 3; //TODO set CANIDs
+    public static final int armMotorCANID = 5;
     //The controller ports can be changed in driverstation
     public static final int driverXboxControllerPort = 0;
     public static final int operatorXboxControllerPort = 1;
