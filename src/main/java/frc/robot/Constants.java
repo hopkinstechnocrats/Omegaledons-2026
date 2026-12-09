@@ -14,10 +14,10 @@ package frc.robot;
  */
 public final class Constants {
     // The CAN ID is the device ID of each of the motors
-    public static final int rightLeaderCANID = 2;
-    public static final int rightFollowerCANID = 4;
-    public static final int leftLeaderCANID = 1;
-    public static final int leftFollowerCANID = 3;
+    public static final int rightFollowerCANID = 2; //front right
+    public static final int rightLeaderCANID = 4; // back right
+    public static final int leftFollowerCANID = 1; // front left
+    public static final int leftLeaderCANID = 3; // back left
 
     //The CANIDs for the robot mechanisms
     public static final int armMotorCANID = 5;
