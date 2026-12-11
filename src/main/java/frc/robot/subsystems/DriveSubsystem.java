@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix.motorcontrol.NeutralMode;
+import com.ctre.phoenix.motorcontrol.can.VictorSPX;
 import com.ctre.phoenix.motorcontrol.can.WPI_TalonSRX;
 
 import edu.wpi.first.wpilibj.*;
@@ -16,10 +17,10 @@ public class DriveSubsystem extends SubsystemBase {
 
   // Initialize all the variables so we can use them later
 
+  VictorSPX leftFollower;
   WPI_TalonSRX leftLeader;
-  WPI_TalonSRX leftFollower;
+  VictorSPX rightFollower;
   WPI_TalonSRX rightLeader;
-  WPI_TalonSRX rightFollower;
   DifferentialDrive drive;
   public DigitalInput limitSwitch;
   
@@ -28,9 +29,9 @@ public class DriveSubsystem extends SubsystemBase {
   public DriveSubsystem() {
     // Create the motors in code
     leftLeader = new WPI_TalonSRX(Constants.leftLeaderCANID);
-    leftFollower = new WPI_TalonSRX(Constants.leftFollowerCANID);
+    leftFollower = new VictorSPX(Constants.leftFollowerCANID);
     rightLeader = new WPI_TalonSRX(Constants.rightLeaderCANID);
-    rightFollower = new WPI_TalonSRX(Constants.rightFollowerCANID);
+    rightFollower = new VictorSPX(Constants.rightFollowerCANID);
     
     // Set motors to default settings
     leftLeader.configFactoryDefault();
@@ -46,8 +47,8 @@ public class DriveSubsystem extends SubsystemBase {
     leftFollower.follow(leftLeader);
     rightFollower.follow(rightLeader);
 
-    // Set the left motors to inverted because they face the opposite direction of the right motors
-    leftLeader.setInverted(true);
+    // Set the left motors to inverted because they face the opposite direction of the right motorsS
+
     
   }
 
