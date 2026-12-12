@@ -73,10 +73,10 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
-    operatorController.a().whileTrue(ArmCommands.spinArm(armSubsystem, Constants.armMotorSpeed));
-    operatorController.b().whileTrue(ArmCommands.spinArm(armSubsystem, -1*Constants.armMotorSpeed));
-    operatorController.x().whileTrue(EECommands.spinEE(eeSubsystem, Constants.EEMotorSpeed));
-    operatorController.y().whileTrue(EECommands.spinEE(eeSubsystem, -1*Constants.EEMotorSpeed));
+    operatorController.x().whileTrue(EECommands.spinEE(eeSubsystem, -Constants.EEMotorSpeed));
+    operatorController.b().whileTrue(EECommands.spinEE(eeSubsystem, Constants.EEMotorSpeed));
+    operatorController.y().whileTrue(ArmCommands.spinArm(armSubsystem, Constants.armMotorSpeed));
+    operatorController.a().whileTrue(ArmCommands.spinArm(armSubsystem, -Constants.armMotorSpeed));
   }
    
   
