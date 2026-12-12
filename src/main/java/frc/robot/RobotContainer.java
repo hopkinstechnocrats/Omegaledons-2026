@@ -75,8 +75,8 @@ public class RobotContainer {
   private void configureButtonBindings() {
     operatorController.x().whileTrue(EECommands.spinEE(eeSubsystem, -Constants.EEMotorSpeed));
     operatorController.b().whileTrue(EECommands.spinEE(eeSubsystem, Constants.EEMotorSpeed));
-    operatorController.y().whileTrue(ArmCommands.spinArm(armSubsystem, Constants.armMotorSpeed));
-    operatorController.a().whileTrue(ArmCommands.spinArm(armSubsystem, -Constants.armMotorSpeed));
+    operatorController.y().whileTrue(ArmCommands.spinArm(armSubsystem, -Constants.armMotorSpeed));
+    operatorController.a().whileTrue(ArmCommands.spinArm(armSubsystem, Constants.armMotorSpeed));
   }
    
   
