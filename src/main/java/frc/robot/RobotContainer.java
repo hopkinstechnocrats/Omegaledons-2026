@@ -94,7 +94,9 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
-      driveSubsystem.driveForward(0.5, 0.5).withTimeout(2)
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(1)
+      //ArmCommands.spinArm(armSubsystem, -0.5*Constants.armMotorSpeed).withTimeout(0.5),
+      //EECommands.spinEE(eeSubsystem, 0.5*Constants.EEMotorSpeed).withTimeout(0.5)
     );
   }
 }
