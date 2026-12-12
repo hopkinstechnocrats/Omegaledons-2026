@@ -94,11 +94,12 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup( //Drive backwards with cookie, raise arm, score cookie
-      driveSubsystem.driveForward(0.5, 0.5).withTimeout(1.2),
-      ArmCommands.spinArm(armSubsystem, 0).withTimeout(1.2),
+      EECommands.spinEE(eeSubsystem, -Constants.EEMotorSpeed).withTimeout(0.1),
+      driveSubsystem.driveForward(0.5, 0.5).withTimeout(1.5),
+      ArmCommands.spinArm(armSubsystem, 0).withTimeout(1.6),
       ArmCommands.spinArm(armSubsystem, -Constants.armMotorSpeed).withTimeout(0.7),
-      EECommands.spinEE(eeSubsystem, 0).withTimeout(1.9),
-      EECommands.spinEE(eeSubsystem, Constants.EEMotorSpeed).withTimeout(1)
+      EECommands.spinEE(eeSubsystem, 0).withTimeout(2.3),
+      EECommands.spinEE(eeSubsystem, Constants.EEMotorSpeed).withTimeout(1.3)
     );
   }
 }
