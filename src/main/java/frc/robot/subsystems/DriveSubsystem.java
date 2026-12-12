@@ -4,12 +4,12 @@
 
 package frc.robot.subsystems;
 
-import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.can.VictorSPX;
 import com.ctre.phoenix.motorcontrol.can.WPI_TalonSRX;
 
-import edu.wpi.first.wpilibj.*;
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
@@ -62,9 +62,9 @@ public class DriveSubsystem extends SubsystemBase {
     
   }
 
-  
-    
-  
+  public Command driveForward(double leftSpeed, double rightSpeed) {
+    return run(() -> { drive(leftSpeed, rightSpeed);});
+  }
 
   @Override
   public void periodic() {
